@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manual de usuario de ToTEM Configurator</title>
+    <meta name="description" content="Conecta, configura y comprueba un ToTEM con ToTEM Configurator.">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <link rel="alternate" hreflang="it" href="it.html">
+    <link rel="alternate" hreflang="es" href="es.html">
+    <link rel="stylesheet" href="manual.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Saltar al contenido</a>
+    <header class="topbar">
+      <nav class="shell topbar-content" aria-label="Navegación del manual">
+        <a class="app-link" href="../">Volver a ToTEM Configurator</a>
+        <details class="language-picker">
+          <summary>Idioma <span class="current-language">Español</span></summary>
+          <ul>
+            <li><a href="en.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="it.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="es.html" lang="es" hreflang="es" aria-current="page">Español</a></li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      <h1>Manual de usuario de ToTEM Configurator</h1>
+      <p class="intro">Conecta un ToTEM por USB para editar su configuración general y comprobar sus mediciones. También puedes preparar un archivo de configuración antes de conectar el dispositivo.</p>
+
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">En esta página</h2>
+        <ul>
+          <li><a href="#start">Abrir el configurador</a></li>
+          <li><a href="#connect">Conectar e identificar el ToTEM</a></li>
+          <li><a href="#edit">Editar y escribir la configuración</a></li>
+          <li><a href="#connector">Configurar el conector principal digital</a></li>
+          <li><a href="#analog">Configurar las salidas analógicas</a></li>
+          <li><a href="#dump">Elegir las mediciones de la salida espontánea</a></li>
+          <li><a href="#files">Reutilizar y conservar configuraciones</a></li>
+          <li><a href="#diagnostics">Comprobar las mediciones y resolver problemas de USB</a></li>
+          <li><a href="#settings">Trabajar sin conexión y cambiar los ajustes</a></li>
+        </ul>
+      </nav>
+
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Abrir el configurador</h2>
+        <p>Usa la aplicación web en un navegador de escritorio actualizado. Para conectar por USB, utiliza un navegador con Web Serial disponible, como Chrome o Edge. Si no aparece <strong>Conectar USB</strong>, puedes abrir y editar archivos JSON o usar la aplicación portátil para Windows para conectarte.</p>
+        <p>En Windows, descarga el ZIP portátil, extrae todo el contenido y ejecuta la aplicación desde la carpeta extraída. Al arrancar, comprueba que Microsoft Edge WebView2 esté instalado. Cuando detecta el adaptador USB, comprueba el controlador FTDI. Sigue las instrucciones de la aplicación si falta algún componente. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Descargas de ToTEM Configurator</a></p>
+        <figure>
+          <img src="images/es-start.png" width="420" height="524" loading="lazy" decoding="async" alt="El panel de descargas muestra el ZIP portátil para Windows, sus requisitos y su suma SHA-256.">
+          <figcaption>Abre <strong>Descargas</strong> en la barra superior para encontrar el paquete portátil para Windows. La versión que se muestra es un ejemplo.</figcaption>
+        </figure>
+      </section>
+
+      <section id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Conectar e identificar el ToTEM</h2>
+        <ol>
+          <li>Conecta el ToTEM con un cable USB de datos y elige <strong>Conectar USB</strong>.</li>
+          <li>Selecciona el puerto serie del ToTEM en el navegador o en la aplicación de escritorio. Permite el acceso cuando el navegador lo solicite.</li>
+          <li>Espera a que la aplicación lea la configuración. Comprueba el número de serie en la barra de conexión. El botón de información muestra el modelo, el puerto y la versión de firmware.</li>
+        </ol>
+        <figure>
+          <img src="images/es-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="El panel de detalles del dispositivo muestra el modelo detectado, el número de serie y la versión de firmware.">
+          <figcaption>Usa el botón de información junto a los controles de conexión para comprobar qué ToTEM está conectado. El dispositivo que se muestra es un ejemplo.</figcaption>
+        </figure>
+        <p>En la aplicación Android, conecta el ToTEM directamente a un teléfono compatible con USB Host. Usa un cable de datos o un adaptador USB-C OTG. Pulsa <strong>Conectar USB</strong>, elige el puerto FTDI y permite el acceso cuando Android lo solicite. Comprueba el número de serie del ToTEM después de la lectura.</p>
+        <figure>
+          <img src="images/es-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="El selector de puertos de Android muestra un adaptador serie USB FTDI.">
+          <figcaption>Elige el puerto FTDI conectado al ToTEM. El puerto que se muestra es un ejemplo.</figcaption>
+        </figure>
+      </section>
+
+      <section id="edit" aria-labelledby="edit-title">
+        <h2 id="edit-title">Editar y escribir la configuración</h2>
+        <p>En <strong>Configuración general</strong>, abre una sección o usa <strong>Buscar campos</strong>. Con un ToTEM conectado, <strong>Modelo de destino</strong> muestra el modelo detectado. Si trabajas desde un archivo, selecciona el modelo. Activa <strong>Mostrar solo los campos aplicables</strong> para filtrar los campos y las opciones de ese modelo.</p>
+        <p>Usa el icono de ayuda junto a un campo para consultar su función, o el icono de restablecimiento para recuperar su valor predeterminado. <strong>Predeterminados</strong> sustituye todo el borrador por los valores del esquema activo. Despliega <strong>Cambios</strong> para revisar las modificaciones.</p>
+        <figure>
+          <img src="images/es-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="El editor muestra el modelo de destino y la ayuda del campo Nombre de la estación.">
+          <figcaption>Usa el filtro de modelo y los controles de los campos para encontrar los ajustes que necesitas. La imagen contiene datos de demostración.</figcaption>
+        </figure>
+        <ol>
+          <li>Selecciona <strong>Escribir</strong> cuando el borrador esté listo. Comprueba el modelo y el número de serie en el diálogo de confirmación antes de enviarlo.</li>
+          <li>Espera a que terminen la escritura y la lectura de comprobación. Mantén conectado el cable USB mientras el indicador de progreso esté activo.</li>
+          <li>Comprueba el resultado que muestra la aplicación. Si el resultado es incierto o la lectura muestra diferencias, usa <strong>Leer</strong> para comprobar el estado del ToTEM antes de volver a escribir.</li>
+        </ol>
+        <figure>
+          <img src="images/es-usb.png" width="1280" height="720" loading="lazy" decoding="async" alt="El diálogo de confirmación de escritura muestra el modelo, el número de serie y la versión de firmware del ToTEM.">
+          <figcaption>Comprueba que el diálogo indique el ToTEM que quieres configurar. La imagen contiene datos de demostración.</figcaption>
+        </figure>
+        <p>Para la salida espontánea, <strong>Recargar salida espontánea</strong> actualiza las mediciones en emisión con la configuración que ya está en el ToTEM. Usa <strong>Aplicar y reiniciar</strong> para guardar los ajustes actuales del ToTEM y reiniciarlo. Si tienes cambios en el borrador, envíalos primero con <strong>Escribir</strong>.</p>
+      </section>
+
+      <section id="connector" aria-labelledby="connector-title">
+        <h2 id="connector-title">Configurar el conector principal digital</h2>
+        <p>Conecta un ToTEM o elige un <strong>Modelo de destino</strong> si trabajas desde un archivo. Abre <strong>Configuración rápida</strong> encima de las pestañas del editor y elige <strong>Configurar salida</strong>. Se abrirá el asistente del modelo seleccionado.</p>
+        <figure>
+          <img src="images/es-quick-setup.png" width="1120" height="133" loading="lazy" decoding="async" alt="El menú Configuración rápida ofrece Configurar salida y Mediciones espontáneas.">
+          <figcaption>Puedes abrir Configuración rápida desde cualquier pestaña del editor.</figcaption>
+        </figure>
+        <ol>
+          <li>Elige <strong>Modbus</strong> o <strong>Espontánea</strong> por RS232 o RS485, o selecciona <strong>SDI-12</strong>.</li>
+          <li>En RS232 y RS485, configura los parámetros serie. En RS485 también está disponible la terminación. Continúa con los ajustes de Modbus, o elige el formato de la salida espontánea (JSON, CSV o HUMAN) y después las mediciones. En SDI-12 se pasa directamente a la dirección y al valor de error.</li>
+          <li>Para Modbus, ajusta <strong>Orden de bytes de 32 bits</strong> para que coincida con el cliente Modbus. Las versiones hasta la 1.0.213 ofrecen CDAB y ABCD. La 1.1.0 añade DCBA y BADC y usa ABCD de forma predeterminada.</li>
+          <li>Selecciona <strong>Vista previa</strong> y <strong>Aplicar al borrador</strong>. Usa <strong>Deshacer configuración de salida</strong> para recuperar los ajustes anteriores antes de volver a editarlos. Selecciona <strong>Escribir</strong> para enviar el borrador al ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/es-connector-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="La vista previa de Modbus por RS485 muestra los cambios de velocidad, dirección y orden de bytes de 32 bits de CDAB a BADC.">
+          <figcaption>Revisa los ajustes del canal elegido antes de aplicarlos al borrador.</figcaption>
+        </figure>
+        <p>Si la salida espontánea por USB está activa, comparte el formato y las mediciones. Para apagar la salida principal, elige <strong>Desactivar salida</strong> en <strong>Configuración rápida</strong>. Los ajustes quedan guardados en el borrador para cuando vuelvas a activarla.</p>
+      </section>
+
+      <section id="analog" aria-labelledby="analog-title">
+        <h2 id="analog-title">Configurar las salidas analógicas</h2>
+        <ol>
+          <li>Conecta un ToTEM analógico o elige un <strong>Modelo de destino</strong> analógico. Abre <strong>Configuración rápida → Configurar salida</strong>.</li>
+          <li>Elige primero la <strong>Configuración del canal</strong>. Una escala como <strong>4–20 mA</strong> fija el tipo de señal y el intervalo y habilita el selector <strong>Medición</strong>. Elige <strong>Desactivado</strong> para un canal que no utilices. Usa mediciones distintas si los dos canales están activos.</li>
+          <li>Selecciona <strong>Vista previa</strong> y <strong>Aplicar al borrador</strong> para habilitar la salida analógica y aplicar los ajustes. Usa <strong>Deshacer configuración de salida</strong> para recuperar los ajustes anteriores o <strong>Escribir</strong> para enviar el borrador al ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/es-analog-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="El asistente analógico asigna la velocidad del viento a una salida de 4 a 20 miliamperios en el canal 1. El canal 2 está desactivado.">
+          <figcaption>En cada canal activo, elige primero la escala de la señal y después la medición.</figcaption>
+        </figure>
+      </section>
+
+      <section id="dump" aria-labelledby="dump-title">
+        <h2 id="dump-title">Elegir las mediciones de la salida espontánea</h2>
+        <ol>
+          <li>Conecta un ToTEM o elige un <strong>Modelo de destino</strong> si trabajas desde un archivo. Abre <strong>Configuración rápida → Mediciones espontáneas</strong>. El asistente digital muestra el mismo paso cuando eliges una salida espontánea.</li>
+          <li>Añade mediciones compatibles con el modelo y el esquema activo. Usa las flechas para cambiar el orden y la papelera para quitar una medición. Activa <strong>Usar el mismo intervalo para todas las mediciones</strong> para indicar un intervalo común en segundos, incluso para las mediciones conservadas. Puedes usar múltiplos de 0,25 segundos. El valor cero desactiva la emisión de las mediciones seleccionadas.</li>
+          <li>Selecciona <strong>Vista previa</strong> para comparar las listas y comprobar el intervalo común.</li>
+          <li>Selecciona <strong>Aplicar al borrador</strong> para sustituir la lista completa y conservar los demás ajustes. Usa <strong>Deshacer asistente de mediciones</strong> para recuperar la lista anterior antes de volver a editar las posiciones.</li>
+        </ol>
+        <figure>
+          <img src="images/es-dump-wizard-interval.png" width="720" height="662" loading="lazy" decoding="async" alt="El asistente muestra un intervalo común de medio segundo para las mediciones seleccionadas.">
+          <figcaption>Define un intervalo común para todas las mediciones seleccionadas.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/es-dump-wizard.png" width="720" height="532" loading="lazy" decoding="async" alt="El asistente compara el orden de la lista actual con el propuesto antes de aplicarla al borrador.">
+          <figcaption>Revisa el orden y el modelo de destino antes de aplicar la lista. La imagen contiene datos de demostración.</figcaption>
+        </figure>
+        <p>Cada medición nueva usa las cifras decimales predeterminadas del catálogo. Si el intervalo común está desactivado, las mediciones que conservas mantienen su intervalo y las nuevas empiezan con un segundo. En la tabla puedes ajustar el intervalo de cada medición en pasos de 0,25 segundos y cambiar sus cifras decimales.</p>
+        <figure>
+          <img src="images/es-dump-slots.png" width="734" height="369" loading="lazy" decoding="async" alt="La tabla muestra dos mediciones configuradas con un intervalo de medio segundo.">
+          <figcaption>Tras aplicar el asistente, puedes ajustar cada medición por separado en la tabla.</figcaption>
+        </figure>
+        <p>Activa la salida espontánea en el conector que utilices. Luego selecciona <strong>Escribir</strong> y <strong>Recargar salida espontánea</strong>.</p>
+      </section>
+
+      <section id="files" aria-labelledby="files-title">
+        <h2 id="files-title">Reutilizar y conservar configuraciones</h2>
+        <p>Usa <strong>Descargar</strong> en el editor para guardar el borrador en JSON. <strong>Descargar con procedencia</strong> incluye el origen y el esquema de la configuración. Ambos formatos se pueden usar en la aplicación web y en la portátil. Usa <strong>Abrir ejemplo</strong> en <strong>Documento actual</strong> para probar el editor sin conectar un ToTEM.</p>
+        <p>Para aplicar un archivo JSON como plantilla, conecta el ToTEM de destino y espera a que se lea su configuración. Selecciona <strong>Abrir</strong> y elige el archivo. El borrador combina los valores del archivo con la configuración leída del ToTEM. Los valores que no figuran en el archivo se conservan. Revisa el resultado y selecciona <strong>Escribir</strong>. Si el archivo contiene ajustes incompatibles, el editor indica el motivo.</p>
+        <p>Abre <strong>Registro</strong> en la barra superior para buscar dispositivos por número de serie, consultar las revisiones guardadas y ver el resultado de las operaciones. Usa <strong>Comparar con el archivo actual</strong> para ver los cambios. Para editar una revisión guardada, desconecta el ToTEM y selecciona <strong>Abrir como borrador</strong>. Si el navegador bloquea la pestaña nueva, permite su apertura.</p>
+        <figure>
+          <img src="images/es-registry.png" width="1120" height="478" loading="lazy" decoding="async" alt="El registro muestra un ToTEM seleccionado con sus revisiones de configuración y sus sesiones USB.">
+          <figcaption>El registro agrupa las configuraciones y operaciones por dispositivo. La imagen contiene datos de demostración.</figcaption>
+        </figure>
+        <p>El registro web se guarda en el perfil del navegador. La aplicación portátil lo guarda en el equipo. Usa <strong>Descargar copia de seguridad del registro</strong> para conservarlo antes de borrar los datos del sitio o cambiar de equipo. Desconecta el ToTEM antes de restaurar una copia. Al restaurarla se sustituye el registro actual.</p>
+      </section>
+
+      <section id="diagnostics" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Comprobar las mediciones y resolver problemas de USB</h2>
+        <p>Con el ToTEM conectado, abre <strong>Diagnóstico</strong>. Selecciona <strong>Viento</strong> para ver su velocidad y dirección, <strong>En directo</strong> para las mediciones del modelo conectado o <strong>Mediciones internas</strong> para las lecturas de diagnóstico, como tensión y temperatura. Las vistas se actualizan mientras están abiertas. Su disponibilidad depende del modelo y de la versión de firmware.</p>
+        <figure>
+          <img src="images/es-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="El diagnóstico del viento muestra la velocidad y la dirección en una brújula.">
+          <figcaption>Abre <strong>Viento</strong> para seguir la velocidad y la dirección mientras el ToTEM esté conectado. Las lecturas que se muestran son ejemplos.</figcaption>
+        </figure>
+        <p>Si falla la conexión o la lectura, comprueba el cable USB, cierra las aplicaciones o pestañas que usan el puerto serie y vuelve a conectarte. Si la conexión se interrumpe al escribir, reconecta y lee el dispositivo antes de volver a enviar la configuración. En <strong>Actividad USB</strong> puedes consultar y descargar los eventos recientes para obtener ayuda.</p>
+      </section>
+
+      <section id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Trabajar sin conexión y cambiar los ajustes</h2>
+        <p>Antes de desconectarte de Internet, abre la aplicación web y espera a que aparezca <strong>Disponible sin conexión</strong>. Si el navegador lo permite, puedes instalar la aplicación web. Conserva los datos del sitio para mantener el acceso sin conexión y el registro local. La aplicación portátil se ejecuta en el equipo.</p>
+        <p>En la aplicación Android, el editor, el registro y la guía están disponibles sin conexión desde el primer inicio. Usa el selector de archivos de Android para abrir o guardar una configuración JSON.</p>
+        <p>Al abrir la aplicación por primera vez, se usa el primer idioma compatible de los que indica el navegador o la vista web de escritorio. Si no hay una preferencia compatible, se usa el inglés. Abre <strong>Ajustes</strong> para cambiar el idioma o el tema. La aplicación recuerda tu elección.</p>
+        <p>Con conexión a Internet, usa <strong>Buscar actualizaciones</strong> en la aplicación web o accede a ese control desde <strong>Acerca de</strong> en la aplicación portátil. En <strong>Acerca de</strong> también aparecen la versión y los enlaces de asistencia de LSI LASTEM.</p>
+        <figure>
+          <img src="images/es-settings.png" width="420" height="312" loading="lazy" decoding="async" alt="El cuadro de ajustes muestra los selectores de idioma y tema.">
+          <figcaption>Los cambios de idioma y tema se aplican al seleccionarlos.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a href="#contents-title">Volver al índice</a>
+      <a href="https://lsi-lastem.com/technical-support/">Asistencia técnica de LSI LASTEM</a>
+    </footer>
+  </body>
+</html>

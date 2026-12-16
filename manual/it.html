@@ -7,6 +7,7 @@
     <meta name="description" content="Collega, configura e verifica un ToTEM con ToTEM Configurator.">
     <link rel="alternate" hreflang="en" href="en.html">
     <link rel="alternate" hreflang="it" href="it.html">
+    <link rel="alternate" hreflang="es" href="es.html">
     <link rel="stylesheet" href="manual.css">
   </head>
   <body>
@@ -19,6 +20,7 @@
           <ul>
             <li><a href="en.html" lang="en" hreflang="en">English</a></li>
             <li><a href="it.html" lang="it" hreflang="it" aria-current="page">Italiano</a></li>
+            <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
           </ul>
         </details>
       </nav>
@@ -63,6 +65,11 @@
           <img src="images/it-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="I dettagli dello strumento mostrano il modello, il numero di serie e la versione firmware rilevati.">
           <figcaption>Usa il pulsante delle informazioni accanto ai comandi di connessione per controllare quale ToTEM è collegato. Lo strumento mostrato è un esempio.</figcaption>
         </figure>
+        <p>Nell’app Android, collega il ToTEM direttamente a un telefono con supporto USB Host. Usa un cavo dati o un adattatore USB-C OTG. Premi <strong>Collega USB</strong>, scegli la porta FTDI e consenti l’accesso quando Android lo chiede. Dopo la lettura, controlla il numero di serie del ToTEM.</p>
+        <figure>
+          <img src="images/it-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="Il selettore delle porte su Android mostra un adattatore seriale USB FTDI.">
+          <figcaption>Scegli la porta FTDI collegata al ToTEM. La porta mostrata è un esempio.</figcaption>
+        </figure>
       </section>
 
       <section id="edit" aria-labelledby="edit-title">
@@ -70,7 +77,7 @@
         <p>In <strong>Configurazione generale</strong>, espandi una sezione o usa <strong>Cerca campi</strong>. Con il ToTEM collegato, <strong>Modello di destinazione</strong> indica il modello rilevato. Quando lavori da file puoi sceglierlo. Attiva <strong>Mostra solo i campi pertinenti</strong> per filtrare i campi e le opzioni per il modello.</p>
         <p>Usa l’icona di aiuto accanto a un campo per capire a cosa serve, oppure l’icona di ripristino per tornare al suo valore predefinito. <strong>Predefiniti</strong> sostituisce l’intera bozza con i valori predefiniti dello schema attivo. Espandi <strong>Modifiche</strong> per rivedere le variazioni.</p>
         <figure>
-          <img src="images/it-editor.png" width="1280" height="1110" loading="lazy" decoding="async" alt="L’editor di configurazione mostra il modello di destinazione e l’aiuto per il campo nome della stazione.">
+          <img src="images/it-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="L’editor di configurazione mostra il modello di destinazione e l’aiuto per il campo nome della stazione.">
           <figcaption>Con il filtro per modello e i controlli dell’editor trovi le impostazioni da modificare. L’immagine usa dati dimostrativi.</figcaption>
         </figure>
         <ol>
@@ -95,10 +102,11 @@
         <ol>
           <li>Scegli <strong>Modbus</strong> o <strong>Spontanea</strong> su RS232 o RS485, oppure scegli <strong>SDI-12</strong>.</li>
           <li>Per RS232 e RS485 imposta i parametri seriali. Per RS485 puoi configurare anche la terminazione. Prosegui con le impostazioni Modbus oppure scegli un formato di uscita spontanea (JSON, CSV o HUMAN) e seleziona le misure. Per SDI-12 passi direttamente a indirizzo e valore di errore.</li>
+          <li>Per Modbus, imposta <strong>Ordine dei byte a 32 bit</strong> come nel client Modbus. Le versioni fino alla 1.0.213 offrono CDAB e ABCD. La 1.1.0 aggiunge DCBA e BADC e usa ABCD come predefinito.</li>
           <li>Seleziona <strong>Anteprima</strong>, poi <strong>Applica alla bozza</strong>. Usa <strong>Annulla configurazione uscita</strong> per ripristinare i valori precedenti prima di modificare di nuovo quelle impostazioni. Premi <strong>Scrivi</strong> per inviare la bozza al ToTEM.</li>
         </ol>
         <figure>
-          <img src="images/it-connector-wizard.png" width="720" height="436" loading="lazy" decoding="async" alt="L’anteprima della procedura per il connettore digitale mostra le modifiche per Modbus su RS485.">
+          <img src="images/it-connector-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="L’anteprima Modbus su RS485 mostra le modifiche a velocità, indirizzo e ordine dei byte a 32 bit da CDAB a BADC.">
           <figcaption>Verifica i parametri della modalità e del protocollo scelti prima di applicarli alla bozza.</figcaption>
         </figure>
         <p>Quando l’uscita spontanea via USB è attiva, usa lo stesso formato e le stesse misure. Per disattivare l’uscita principale scegli <strong>Disabilita uscita</strong> in <strong>Configurazioni rapide</strong>. Le sue impostazioni restano disponibili per riattivarla in seguito.</p>
@@ -166,7 +174,9 @@
       <section id="settings" aria-labelledby="settings-title">
         <h2 id="settings-title">Lavora offline e cambia le impostazioni</h2>
         <p>Se usi l’app web, aprila prima online e aspetta la conferma <strong>Disponibile offline</strong> prima di disconnetterti da Internet. Puoi installarla dal browser quando questa opzione è disponibile. Conserva i dati del sito nel browser per mantenere l’accesso offline e il registro locale. L’app portatile funziona in locale.</p>
-        <p>Apri <strong>Impostazioni</strong> per scegliere la lingua o il tema. Quando sei online, usa <strong>Controlla aggiornamenti</strong> nell’app web o <strong>Verifica aggiornamenti</strong> nel menu <strong>Info</strong> dell’app portatile. In <strong>Info</strong> trovi anche la versione dell’app e i link all’assistenza LSI LASTEM.</p>
+        <p>Nell’app Android, l’editor, il registro e il manuale sono disponibili offline dal primo avvio. Usa il selettore di file di Android per aprire o salvare una configurazione JSON.</p>
+        <p>Al primo avvio, l’app usa la prima lingua supportata fra le preferenze del browser o della vista web desktop. Se nessuna preferenza è disponibile in una lingua supportata, l’app usa l’inglese. Apri <strong>Impostazioni</strong> per scegliere la lingua o il tema. L’app ricorda la scelta.</p>
+        <p>Quando sei online, usa <strong>Controlla aggiornamenti</strong> nell’app web o <strong>Verifica aggiornamenti</strong> nel menu <strong>Info</strong> dell’app portatile. In <strong>Info</strong> trovi anche la versione dell’app e i link all’assistenza LSI LASTEM.</p>
         <figure>
           <img src="images/it-settings.png" width="420" height="312" loading="lazy" decoding="async" alt="La finestra Impostazioni mostra le opzioni per la lingua e il tema dell’app.">
           <figcaption>Le modifiche alla lingua e al tema si applicano appena selezioni un’opzione.</figcaption>

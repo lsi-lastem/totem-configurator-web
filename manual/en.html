@@ -7,6 +7,7 @@
     <meta name="description" content="Connect, configure and check a ToTEM with ToTEM Configurator.">
     <link rel="alternate" hreflang="en" href="en.html">
     <link rel="alternate" hreflang="it" href="it.html">
+    <link rel="alternate" hreflang="es" href="es.html">
     <link rel="stylesheet" href="manual.css">
   </head>
   <body>
@@ -19,6 +20,7 @@
           <ul>
             <li><a href="en.html" lang="en" hreflang="en" aria-current="page">English</a></li>
             <li><a href="it.html" lang="it" hreflang="it">Italiano</a></li>
+            <li><a href="es.html" lang="es" hreflang="es">Español</a></li>
           </ul>
         </details>
       </nav>
@@ -63,6 +65,11 @@
           <img src="images/en-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="The Device details dialog shows the detected model, serial number and firmware version.">
           <figcaption>Use the information button next to the connection controls to check the identity of the connected ToTEM. The device shown is an example.</figcaption>
         </figure>
+        <p>In the Android app, connect the ToTEM directly to a phone that supports USB Host. Use a data cable or a USB-C OTG adapter. Select <strong>Connect USB</strong>, choose the FTDI port and grant access when Android asks. Check the ToTEM’s serial number after the app reads its configuration.</p>
+        <figure>
+          <img src="images/en-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="The Android port picker lists an FTDI USB serial adapter.">
+          <figcaption>Select the FTDI port connected to the ToTEM. The port shown is an example.</figcaption>
+        </figure>
       </section>
 
       <section id="edit" aria-labelledby="edit-title">
@@ -70,7 +77,7 @@
         <p>In <strong>General configuration</strong>, expand a section or use <strong>Search fields</strong>. When a ToTEM is connected, <strong>Target model</strong> shows the detected model. While working from a file, choose the model yourself. Use <strong>Show applicable fields only</strong> to filter the fields and choices for that model.</p>
         <p>Use the help icon beside a field to see what the setting does, or the reset icon to restore that field’s default. <strong>Defaults</strong> replaces the entire draft with the active schema’s defaults. Expand <strong>Changes</strong> to review your edits.</p>
         <figure>
-          <img src="images/en-editor.png" width="1280" height="1110" loading="lazy" decoding="async" alt="The configuration editor shows the target model and the help for the station name field.">
+          <img src="images/en-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="The configuration editor shows the target model and the help for the station name field.">
           <figcaption>Use the model filter and field controls to find the settings you need. This screenshot uses demonstration data.</figcaption>
         </figure>
         <ol>
@@ -95,10 +102,11 @@
         <ol>
           <li>Choose <strong>Modbus</strong> or <strong>Spontaneous</strong> on RS232 or RS485, or choose <strong>SDI-12</strong>.</li>
           <li>For RS232 and RS485, set the serial parameters. RS485 also offers termination. Continue to the Modbus settings or choose a spontaneous output format (JSON, CSV or HUMAN) and select the measurements. SDI-12 goes directly to its address and error value.</li>
+          <li>For Modbus, set <strong>32-bit byte order</strong> to match the Modbus client. Firmware up to 1.0.213 offers CDAB and ABCD. Firmware 1.1.0 also offers DCBA and BADC, with ABCD as the default.</li>
           <li>Select <strong>Review</strong>, then <strong>Apply to draft</strong>. Use <strong>Undo output setup</strong> to restore the previous settings before editing those settings again. Select <strong>Write</strong> to send the draft to your ToTEM.</li>
         </ol>
         <figure>
-          <img src="images/en-connector-wizard.png" width="720" height="436" loading="lazy" decoding="async" alt="The digital connector wizard reviews the changes for Modbus on RS485.">
+          <img src="images/en-connector-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="The Modbus RS485 review shows changes to the baud rate, address and 32-bit byte order from CDAB to BADC.">
           <figcaption>Review the settings for the selected mode and protocol before applying them to the draft.</figcaption>
         </figure>
         <p>When USB spontaneous output is enabled, it uses the same format and measurements. To turn off the main output, choose <strong>Disable output</strong> in <strong>Quick setup</strong>. This keeps its settings for later use.</p>
@@ -166,7 +174,9 @@
       <section id="settings" aria-labelledby="settings-title">
         <h2 id="settings-title">Work offline and change settings</h2>
         <p>When using the web app, open it online first and wait for <strong>Available offline</strong> before losing connectivity. You can install the web app from your browser when that option is available. Keep the browser’s site data to retain offline access and the local registry. The portable app runs locally.</p>
-        <p>Open <strong>Settings</strong> to change the language or theme. When online, use <strong>Check for updates</strong> in the web app, or find it under <strong>About</strong> in the portable app. <strong>About</strong> also shows the app version and links to LSI LASTEM support.</p>
+        <p>In the Android app, the editor, registry and guide are available offline from the first launch. Use the Android file picker to open or save a JSON configuration.</p>
+        <p>On first launch, the app uses the first supported language in the browser or desktop web view preferences. It uses English when it cannot select a supported language. Open <strong>Settings</strong> to change the language or theme. The app remembers your selection.</p>
+        <p>When online, use <strong>Check for updates</strong> in the web app, or find it under <strong>About</strong> in the portable app. <strong>About</strong> also shows the app version and links to LSI LASTEM support.</p>
         <figure>
           <img src="images/en-settings.png" width="420" height="312" loading="lazy" decoding="async" alt="The Settings dialog shows selectors for the app language and theme.">
           <figcaption>The app applies language and theme changes as you select them.</figcaption>

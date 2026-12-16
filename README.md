@@ -2,7 +2,7 @@
 
 [![GitHub Pages deployment](https://github.com/lsi-lastem/totem-configurator-web/actions/workflows/pages/pages-build-deployment/badge.svg?branch=main)](https://github.com/lsi-lastem/totem-configurator-web/actions/workflows/pages/pages-build-deployment)
 
-[English](#english) · [Italiano](#italiano)
+[English](#english) · [Italiano](#italiano) · [Español](#español)
 
 ## English
 
@@ -39,3 +39,21 @@ ToTEM Configurator è lo strumento gratuito di LSI LASTEM per configurare e cont
 Per l'uso offline in Windows, estrai lo ZIP portatile e avvia `totem-configurator.exe`. L'applicazione usa Microsoft Edge WebView2 e per l'USB serve il driver FTDI. Impostazioni e configurazioni salvate restano nel profilo del browser o nell'archivio locale dell'applicazione desktop. Esporta un file o un backup del registro per conservarne una copia o trasferirla su un altro computer.
 
 Se hai bisogno di assistenza, indica la versione mostrata in **Info**, il browser o sistema operativo e il messaggio dell'applicazione. [Scheda prodotto ToTEM](https://lsi-lastem.com/it/prodotti/totem/) · [Assistenza tecnica LSI LASTEM](https://lsi-lastem.com/it/supporto-tecnico/).
+
+## Español
+
+ToTEM Configurator es la herramienta gratuita de LSI LASTEM para configurar y comprobar instrumentos de monitorización ambiental ToTEM. Este repositorio aloja la aplicación web pública y las versiones descargables.
+
+- [Abrir ToTEM Configurator](https://totem-configurator.lsi-lastem.com/)
+- [Descargar la aplicación portátil para Windows x64](https://totem-configurator.lsi-lastem.com/#downloads) y consultar los requisitos y la suma SHA-256.
+- [Leer el manual en español](https://totem-configurator.lsi-lastem.com/manual/es.html) desde una versión web que incluya el español.
+
+### Primeros pasos
+
+1. Conecta el ToTEM por USB. En un navegador con Web Serial disponible, como Chrome o Edge de escritorio, selecciona **Conectar USB** y elige el puerto. La aplicación identifica el ToTEM y lee su configuración general.
+2. Edita la configuración y selecciona **Escribir**. Comprueba el número de serie de destino y confirma. La aplicación vuelve a leer la configuración para comprobar el resultado.
+3. Usa **Abrir** y **Descargar** en el editor para trabajar con archivos JSON, incluso cuando el navegador no ofrece **Conectar USB**. Abre **Registro** para consultar los dispositivos y las configuraciones guardados en el equipo.
+
+Para trabajar sin conexión en Windows, extrae el ZIP portátil y ejecuta `totem-configurator.exe`. La aplicación requiere Microsoft Edge WebView2 y, para USB, el controlador FTDI. Los ajustes y las configuraciones guardadas se conservan en el perfil del navegador o en el almacenamiento local de la aplicación de escritorio. Exporta un archivo o una copia del registro para conservarlo o trasladarlo a otro equipo.
+
+Si necesitas ayuda, indica la versión que se muestra en **Acerca de**, el navegador o sistema operativo y el mensaje de la aplicación. [Información de ToTEM](https://lsi-lastem.com/products/totem/) · [Asistencia técnica de LSI LASTEM](https://lsi-lastem.com/technical-support/).
