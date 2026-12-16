@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ToTEM Configurator user guide</title>
+    <meta name="description" content="Connect, configure and check a ToTEM with ToTEM Configurator.">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <link rel="alternate" hreflang="it" href="it.html">
+    <link rel="stylesheet" href="manual.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Skip to content</a>
+    <header class="topbar">
+      <nav class="shell topbar-content" aria-label="Guide navigation">
+        <a class="app-link" href="../">Back to ToTEM Configurator</a>
+        <details class="language-picker">
+          <summary>Language <span class="current-language">English</span></summary>
+          <ul>
+            <li><a href="en.html" lang="en" hreflang="en" aria-current="page">English</a></li>
+            <li><a href="it.html" lang="it" hreflang="it">Italiano</a></li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      <h1>ToTEM Configurator user guide</h1>
+      <p class="intro">Connect to a ToTEM by USB, edit its general configuration, and check its measurements. You can also prepare a configuration file before connecting a device.</p>
+
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">On this page</h2>
+        <ul>
+          <li><a href="#start">Open the configurator</a></li>
+          <li><a href="#connect">Connect and identify your ToTEM</a></li>
+          <li><a href="#edit">Edit and write the configuration</a></li>
+          <li><a href="#connector">Set up the digital main connector</a></li>
+          <li><a href="#analog">Configure the analog outputs</a></li>
+          <li><a href="#dump">Choose the spontaneous output measurements</a></li>
+          <li><a href="#files">Reuse and keep configurations</a></li>
+          <li><a href="#diagnostics">Check measurements and troubleshoot USB</a></li>
+          <li><a href="#settings">Work offline and change settings</a></li>
+        </ul>
+      </nav>
+
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Open the configurator</h2>
+        <p>Use the web app in a current desktop browser. For USB access, use a browser with Web Serial available, such as Chrome or Edge. If <strong>Connect USB</strong> is missing, you can still open and edit JSON files or use the Windows portable app to connect.</p>
+        <p>On Windows, download the portable ZIP, extract the whole archive and run the executable from the extracted folder. The app checks for Microsoft Edge WebView2 at startup and for the FTDI driver when it detects the USB adapter. Follow the instructions shown if a component is missing. <a href="https://totem-configurator.lsi-lastem.com/#downloads">ToTEM Configurator downloads</a></p>
+        <figure>
+          <img src="images/en-start.png" width="420" height="500" loading="lazy" decoding="async" alt="The Downloads dialog lists the portable Windows ZIP, its requirements and SHA-256 checksum.">
+          <figcaption>Open <strong>Downloads</strong> in the top navigation to find the Windows portable package. The release shown is an example.</figcaption>
+        </figure>
+      </section>
+
+      <section id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Connect and identify your ToTEM</h2>
+        <ol>
+          <li>Connect your ToTEM with a USB data cable and select <strong>Connect USB</strong>.</li>
+          <li>Choose the ToTEM serial port in the browser or desktop port picker. Allow access in the browser when prompted.</li>
+          <li>Wait for the configuration to load automatically. Check the serial number in the connection bar to make sure you have the right device. Open the information button for the model, port and firmware version.</li>
+        </ol>
+        <figure>
+          <img src="images/en-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="The Device details dialog shows the detected model, serial number and firmware version.">
+          <figcaption>Use the information button next to the connection controls to check the identity of the connected ToTEM. The device shown is an example.</figcaption>
+        </figure>
+      </section>
+
+      <section id="edit" aria-labelledby="edit-title">
+        <h2 id="edit-title">Edit and write the configuration</h2>
+        <p>In <strong>General configuration</strong>, expand a section or use <strong>Search fields</strong>. When a ToTEM is connected, <strong>Target model</strong> shows the detected model. While working from a file, choose the model yourself. Use <strong>Show applicable fields only</strong> to filter the fields and choices for that model.</p>
+        <p>Use the help icon beside a field to see what the setting does, or the reset icon to restore that field’s default. <strong>Defaults</strong> replaces the entire draft with the active schema’s defaults. Expand <strong>Changes</strong> to review your edits.</p>
+        <figure>
+          <img src="images/en-editor.png" width="1280" height="1110" loading="lazy" decoding="async" alt="The configuration editor shows the target model and the help for the station name field.">
+          <figcaption>Use the model filter and field controls to find the settings you need. This screenshot uses demonstration data.</figcaption>
+        </figure>
+        <ol>
+          <li>Select <strong>Write</strong> when the draft is ready. Check the model and serial number in the confirmation before sending.</li>
+          <li>Wait for writing and readback to finish. Keep the USB cable connected while the progress indicator is active.</li>
+          <li>Check the result shown by the app. If the outcome is unknown or the readback differs, use <strong>Read</strong> to see what is on the ToTEM before trying another write.</li>
+        </ol>
+        <figure>
+          <img src="images/en-usb.png" width="1280" height="720" loading="lazy" decoding="async" alt="The write confirmation displays the model, serial number and firmware version of the connected ToTEM.">
+          <figcaption>Check that the confirmation shows the ToTEM you want to configure. This screenshot uses demonstration data.</figcaption>
+        </figure>
+        <p>For spontaneous output, <strong>Reload dump</strong> refreshes the running measurement list from the configuration already on the ToTEM. Use <strong>Apply and restart</strong> when you need to save the settings currently on the ToTEM and reboot it. Send any draft changes with <strong>Write</strong> first.</p>
+      </section>
+
+      <section id="connector" aria-labelledby="connector-title">
+        <h2 id="connector-title">Set up the digital main connector</h2>
+        <p>Connect a ToTEM or choose a <strong>Target model</strong> when working from a file. Open <strong>Quick setup</strong> above the editor tabs and choose <strong>Configure output</strong>. The app opens the wizard for the selected model.</p>
+        <figure>
+          <img src="images/en-quick-setup.png" width="1120" height="133" loading="lazy" decoding="async" alt="The Quick setup menu above the editor tabs offers Configure output and Spontaneous measurements.">
+          <figcaption>Use Quick setup from any editor tab.</figcaption>
+        </figure>
+        <ol>
+          <li>Choose <strong>Modbus</strong> or <strong>Spontaneous</strong> on RS232 or RS485, or choose <strong>SDI-12</strong>.</li>
+          <li>For RS232 and RS485, set the serial parameters. RS485 also offers termination. Continue to the Modbus settings or choose a spontaneous output format (JSON, CSV or HUMAN) and select the measurements. SDI-12 goes directly to its address and error value.</li>
+          <li>Select <strong>Review</strong>, then <strong>Apply to draft</strong>. Use <strong>Undo output setup</strong> to restore the previous settings before editing those settings again. Select <strong>Write</strong> to send the draft to your ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/en-connector-wizard.png" width="720" height="436" loading="lazy" decoding="async" alt="The digital connector wizard reviews the changes for Modbus on RS485.">
+          <figcaption>Review the settings for the selected mode and protocol before applying them to the draft.</figcaption>
+        </figure>
+        <p>When USB spontaneous output is enabled, it uses the same format and measurements. To turn off the main output, choose <strong>Disable output</strong> in <strong>Quick setup</strong>. This keeps its settings for later use.</p>
+      </section>
+
+      <section id="analog" aria-labelledby="analog-title">
+        <h2 id="analog-title">Configure the analog outputs</h2>
+        <ol>
+          <li>Connect an analog ToTEM or choose an analog <strong>Target model</strong>. Open <strong>Quick setup → Configure output</strong>.</li>
+          <li>For each channel, choose the <strong>Channel configuration</strong> first. A preset such as <strong>4–20 mA</strong> sets both the signal type and the range and enables the <strong>Measurement</strong> selector. Choose <strong>Disabled</strong> for an unused channel. Use different measurements when both channels are active.</li>
+          <li>Select <strong>Review</strong> and <strong>Apply to draft</strong> to enable analog output and apply the channel choices. Use <strong>Undo output setup</strong> to restore the previous settings, or <strong>Write</strong> to send the draft to the ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/en-analog-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="The analog output wizard maps wind speed to a 4 to 20 milliamp output on channel 1 and leaves channel 2 disabled.">
+          <figcaption>Choose the signal preset first, then the measurement for each active channel.</figcaption>
+        </figure>
+      </section>
+
+      <section id="dump" aria-labelledby="dump-title">
+        <h2 id="dump-title">Choose the spontaneous output measurements</h2>
+        <ol>
+          <li>Connect a ToTEM or choose a <strong>Target model</strong> when working from a file. Open <strong>Quick setup → Spontaneous measurements</strong>. The digital output wizard also shows this step when you choose a spontaneous channel.</li>
+          <li>Add measurements supported by the model and active schema. Use the up and down arrows to change the order and the trash icon to remove a measurement. Select <strong>Apply the same interval to all measurements</strong> to enter one interval in seconds for the entire selection, including measurements you kept. You can enter multiples of 0.25 seconds. Zero disables emission for the selected measurements.</li>
+          <li>Select <strong>Review</strong> to compare the lists and verify the common interval before applying it.</li>
+          <li>Select <strong>Apply to draft</strong> to replace the entire list while keeping the other settings. Use <strong>Undo measurement wizard</strong> to restore the previous list before making further changes to its slots.</li>
+        </ol>
+        <figure>
+          <img src="images/en-dump-wizard-interval.png" width="720" height="662" loading="lazy" decoding="async" alt="The wizard shows a common interval of half a second set for the selected measurements.">
+          <figcaption>Set a common interval once for the whole selection.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/en-dump-wizard.png" width="720" height="532" loading="lazy" decoding="async" alt="The wizard compares the current measurement list with the proposed order before applying it to the draft.">
+          <figcaption>Review the order and the destination model before applying the replacement. This screenshot uses demonstration data.</figcaption>
+        </figure>
+        <p>Each new measurement uses its default decimal places from the measurement catalog. With the common interval option off, kept measurements retain their intervals and new ones start at one second. The slot table lets you adjust each interval in seconds, with the same 0.25 s steps as the wizard, and set decimal places for individual measurements.</p>
+        <figure>
+          <img src="images/en-dump-slots.png" width="734" height="368" loading="lazy" decoding="async" alt="The slot table shows two measurements configured to use an interval of half a second.">
+          <figcaption>Adjust each measurement in the slot table after applying the wizard.</figcaption>
+        </figure>
+        <p>Enable spontaneous output on the connector you use, then select <strong>Write</strong> and <strong>Reload dump</strong>.</p>
+      </section>
+
+      <section id="files" aria-labelledby="files-title">
+        <h2 id="files-title">Reuse and keep configurations</h2>
+        <p>Use <strong>Download</strong> in the configuration editor to save the current draft as JSON. <strong>Download with provenance</strong> also saves information about the configuration’s source and schema. Either format can travel between the web and portable apps. Use <strong>Open example</strong> in <strong>Current document</strong> to try the editor without connecting a ToTEM.</p>
+        <p>To apply a JSON template, connect the destination ToTEM and wait for its configuration to load. Select <strong>Open</strong> and choose the file. The draft combines the values in the file with the configuration read from the ToTEM, keeping any values the file omits. Review the result and select <strong>Write</strong>. If the file contains incompatible settings, the editor shows what prevents writing.</p>
+        <p>Open <strong>Registry</strong> in the top navigation to find devices by serial number, see saved revisions and check the outcomes of operations. Select <strong>Compare with current</strong> to see what changed. To edit a previously saved revision, disconnect the ToTEM and select <strong>Open as draft</strong>. Allow the new tab if the browser blocks it.</p>
+        <figure>
+          <img src="images/en-registry.png" width="1120" height="408" loading="lazy" decoding="async" alt="The device registry shows a selected ToTEM, its configuration revisions and USB sessions.">
+          <figcaption>The registry groups configurations and operations by device. This screenshot uses demonstration data.</figcaption>
+        </figure>
+        <p>The web registry stays in the current browser profile. The portable app keeps its registry on the computer. Use <strong>Download registry backup</strong> to preserve the registry before clearing site data or moving to a different computer. Disconnect the ToTEM before restoring a registry backup, which replaces the current registry.</p>
+      </section>
+
+      <section id="diagnostics" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Check measurements and troubleshoot USB</h2>
+        <p>With the ToTEM connected, open <strong>Diagnostics</strong>. Select <strong>Wind</strong> for wind speed and direction, <strong>Live</strong> for readings from the connected model, or <strong>Diagnostic</strong> for internal readings such as voltage and temperature. The views update while open. Availability depends on the connected model and its firmware version.</p>
+        <figure>
+          <img src="images/en-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="Wind diagnostics shows wind speed and direction with a compass.">
+          <figcaption>Open <strong>Wind</strong> to track speed and direction while the ToTEM is connected. The readings shown are examples.</figcaption>
+        </figure>
+        <p>If connecting or reading fails, check the USB cable, close other applications or tabs using the serial port, and reconnect. If the connection drops during a write, reconnect and read the device before sending again. The <strong>USB activity</strong> view lets you inspect and download recent USB events for support.</p>
+      </section>
+
+      <section id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Work offline and change settings</h2>
+        <p>When using the web app, open it online first and wait for <strong>Available offline</strong> before losing connectivity. You can install the web app from your browser when that option is available. Keep the browser’s site data to retain offline access and the local registry. The portable app runs locally.</p>
+        <p>Open <strong>Settings</strong> to change the language or theme. When online, use <strong>Check for updates</strong> in the web app, or find it under <strong>About</strong> in the portable app. <strong>About</strong> also shows the app version and links to LSI LASTEM support.</p>
+        <figure>
+          <img src="images/en-settings.png" width="420" height="312" loading="lazy" decoding="async" alt="The Settings dialog shows selectors for the app language and theme.">
+          <figcaption>The app applies language and theme changes as you select them.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a href="#contents-title">Back to contents</a>
+      <a href="https://lsi-lastem.com/technical-support/">LSI LASTEM technical support</a>
+    </footer>
+  </body>
+</html>

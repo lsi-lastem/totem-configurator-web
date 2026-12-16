@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="it">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Manuale utente di ToTEM Configurator</title>
+    <meta name="description" content="Collega, configura e verifica un ToTEM con ToTEM Configurator.">
+    <link rel="alternate" hreflang="en" href="en.html">
+    <link rel="alternate" hreflang="it" href="it.html">
+    <link rel="stylesheet" href="manual.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">Salta al contenuto</a>
+    <header class="topbar">
+      <nav class="shell topbar-content" aria-label="Navigazione del manuale">
+        <a class="app-link" href="../">Torna a ToTEM Configurator</a>
+        <details class="language-picker">
+          <summary>Lingua <span class="current-language">Italiano</span></summary>
+          <ul>
+            <li><a href="en.html" lang="en" hreflang="en">English</a></li>
+            <li><a href="it.html" lang="it" hreflang="it" aria-current="page">Italiano</a></li>
+          </ul>
+        </details>
+      </nav>
+    </header>
+    <main class="shell" id="main">
+      <h1>Manuale utente di ToTEM Configurator</h1>
+      <p class="intro">Collega un ToTEM via USB, modifica la sua configurazione generale e controlla le misure. Puoi anche preparare un file di configurazione prima di collegare lo strumento.</p>
+
+      <nav class="contents" aria-labelledby="contents-title">
+        <h2 id="contents-title">In questa pagina</h2>
+        <ul>
+          <li><a href="#start">Apri il configuratore</a></li>
+          <li><a href="#connect">Collega e identifica il ToTEM</a></li>
+          <li><a href="#edit">Modifica e scrivi la configurazione</a></li>
+          <li><a href="#connector">Configura il connettore digitale principale</a></li>
+          <li><a href="#analog">Configura le uscite analogiche</a></li>
+          <li><a href="#dump">Scegli le misure dell’uscita spontanea</a></li>
+          <li><a href="#files">Riutilizza e conserva le configurazioni</a></li>
+          <li><a href="#diagnostics">Controlla le misure e risolvi i problemi USB</a></li>
+          <li><a href="#settings">Lavora offline e cambia le impostazioni</a></li>
+        </ul>
+      </nav>
+
+      <section id="start" aria-labelledby="start-title">
+        <h2 id="start-title">Apri il configuratore</h2>
+        <p>Usa l’app web in un browser desktop aggiornato. Per accedere via USB, scegli un browser in cui è disponibile Web Serial, come Chrome o Edge. Se manca il pulsante <strong>Collega USB</strong>, puoi comunque aprire e modificare file JSON oppure collegarti con l’app portatile per Windows.</p>
+        <p>Su Windows, scarica lo ZIP della versione portatile, estrai l’intero archivio e avvia l’eseguibile dalla cartella estratta. L’app controlla Microsoft Edge WebView2 all’avvio e il driver FTDI quando rileva l’adattatore USB. Se manca un componente, segui le indicazioni mostrate. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Scarica ToTEM Configurator</a></p>
+        <figure>
+          <img src="images/it-start.png" width="420" height="500" loading="lazy" decoding="async" alt="La finestra Download mostra lo ZIP portatile per Windows, i requisiti e il checksum SHA-256.">
+          <figcaption>Apri <strong>Scarica</strong> nella barra in alto per trovare il pacchetto portatile per Windows. La release mostrata è un esempio.</figcaption>
+        </figure>
+      </section>
+
+      <section id="connect" aria-labelledby="connect-title">
+        <h2 id="connect-title">Collega e identifica il ToTEM</h2>
+        <ol>
+          <li>Collega il ToTEM con un cavo USB dati e premi <strong>Collega USB</strong>.</li>
+          <li>Scegli la porta seriale del ToTEM nella finestra di selezione del browser o dell’app desktop. Quando il browser lo chiede, consenti l’accesso alla porta.</li>
+          <li>Attendi la lettura automatica della configurazione. Controlla il numero di serie nella barra di connessione per verificare di operare sullo strumento giusto. Apri il pulsante delle informazioni per consultare modello, porta e versione firmware.</li>
+        </ol>
+        <figure>
+          <img src="images/it-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="I dettagli dello strumento mostrano il modello, il numero di serie e la versione firmware rilevati.">
+          <figcaption>Usa il pulsante delle informazioni accanto ai comandi di connessione per controllare quale ToTEM è collegato. Lo strumento mostrato è un esempio.</figcaption>
+        </figure>
+      </section>
+
+      <section id="edit" aria-labelledby="edit-title">
+        <h2 id="edit-title">Modifica e scrivi la configurazione</h2>
+        <p>In <strong>Configurazione generale</strong>, espandi una sezione o usa <strong>Cerca campi</strong>. Con il ToTEM collegato, <strong>Modello di destinazione</strong> indica il modello rilevato. Quando lavori da file puoi sceglierlo. Attiva <strong>Mostra solo i campi pertinenti</strong> per filtrare i campi e le opzioni per il modello.</p>
+        <p>Usa l’icona di aiuto accanto a un campo per capire a cosa serve, oppure l’icona di ripristino per tornare al suo valore predefinito. <strong>Predefiniti</strong> sostituisce l’intera bozza con i valori predefiniti dello schema attivo. Espandi <strong>Modifiche</strong> per rivedere le variazioni.</p>
+        <figure>
+          <img src="images/it-editor.png" width="1280" height="1110" loading="lazy" decoding="async" alt="L’editor di configurazione mostra il modello di destinazione e l’aiuto per il campo nome della stazione.">
+          <figcaption>Con il filtro per modello e i controlli dell’editor trovi le impostazioni da modificare. L’immagine usa dati dimostrativi.</figcaption>
+        </figure>
+        <ol>
+          <li>Quando la bozza è pronta, premi <strong>Scrivi</strong>. Verifica il modello e il numero di serie nella conferma prima di inviare la configurazione.</li>
+          <li>Attendi la scrittura e la rilettura. Tieni collegato il cavo USB mentre l’indicatore di avanzamento è attivo.</li>
+          <li>Controlla l’esito mostrato dall’app. Se l’esito è sconosciuto o la rilettura mostra valori diversi, premi <strong>Leggi</strong> per verificare cosa c’è sul ToTEM prima di tentare un’altra scrittura.</li>
+        </ol>
+        <figure>
+          <img src="images/it-usb.png" width="1280" height="720" loading="lazy" decoding="async" alt="La conferma di scrittura indica il modello, il numero di serie e la versione firmware del ToTEM collegato.">
+          <figcaption>Controlla nella conferma che il ToTEM sia quello che vuoi configurare. L’immagine usa dati dimostrativi.</figcaption>
+        </figure>
+        <p>Per l’emissione spontanea, <strong>Ricarica dump</strong> aggiorna l’elenco delle misure in uscita dalla configurazione già presente sul ToTEM. Usa <strong>Applica e riavvia</strong> quando vuoi salvare le impostazioni presenti sul ToTEM e riavviarlo. Invia prima le eventuali modifiche della bozza con <strong>Scrivi</strong>.</p>
+      </section>
+
+      <section id="connector" aria-labelledby="connector-title">
+        <h2 id="connector-title">Configura il connettore digitale principale</h2>
+        <p>Collega un ToTEM o scegli un <strong>Modello di destinazione</strong> se lavori da file. Apri <strong>Configurazioni rapide</strong> sopra le schede dell’editor e scegli <strong>Configura uscita</strong>. L’app apre la procedura del modello selezionato.</p>
+        <figure>
+          <img src="images/it-quick-setup.png" width="1120" height="133" loading="lazy" decoding="async" alt="Il menu Configurazioni rapide sopra le schede dell’editor offre Configura uscita e Misure spontanee.">
+          <figcaption>Puoi aprire Configurazioni rapide da tutte le schede dell’editor.</figcaption>
+        </figure>
+        <ol>
+          <li>Scegli <strong>Modbus</strong> o <strong>Spontanea</strong> su RS232 o RS485, oppure scegli <strong>SDI-12</strong>.</li>
+          <li>Per RS232 e RS485 imposta i parametri seriali. Per RS485 puoi configurare anche la terminazione. Prosegui con le impostazioni Modbus oppure scegli un formato di uscita spontanea (JSON, CSV o HUMAN) e seleziona le misure. Per SDI-12 passi direttamente a indirizzo e valore di errore.</li>
+          <li>Seleziona <strong>Anteprima</strong>, poi <strong>Applica alla bozza</strong>. Usa <strong>Annulla configurazione uscita</strong> per ripristinare i valori precedenti prima di modificare di nuovo quelle impostazioni. Premi <strong>Scrivi</strong> per inviare la bozza al ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/it-connector-wizard.png" width="720" height="436" loading="lazy" decoding="async" alt="L’anteprima della procedura per il connettore digitale mostra le modifiche per Modbus su RS485.">
+          <figcaption>Verifica i parametri della modalità e del protocollo scelti prima di applicarli alla bozza.</figcaption>
+        </figure>
+        <p>Quando l’uscita spontanea via USB è attiva, usa lo stesso formato e le stesse misure. Per disattivare l’uscita principale scegli <strong>Disabilita uscita</strong> in <strong>Configurazioni rapide</strong>. Le sue impostazioni restano disponibili per riattivarla in seguito.</p>
+      </section>
+
+      <section id="analog" aria-labelledby="analog-title">
+        <h2 id="analog-title">Configura le uscite analogiche</h2>
+        <ol>
+          <li>Collega un ToTEM analogico o scegli un <strong>Modello di destinazione</strong> analogico. Apri <strong>Configurazioni rapide → Configura uscita</strong>.</li>
+          <li>Per ogni canale scegli prima la <strong>Configurazione del canale</strong>. Un preset come <strong>4–20 mA</strong> imposta il tipo di segnale e la scala e abilita la tendina <strong>Misura</strong>. Scegli <strong>Disabilitato</strong> per un canale inutilizzato. Se entrambi sono attivi, scegli misure diverse.</li>
+          <li>Seleziona <strong>Anteprima</strong> e <strong>Applica alla bozza</strong> per abilitare l’uscita analogica e applicare le scelte dei canali. Puoi usare <strong>Annulla configurazione uscita</strong> per ripristinare le impostazioni precedenti o <strong>Scrivi</strong> per inviare la bozza al ToTEM.</li>
+        </ol>
+        <figure>
+          <img src="images/it-analog-wizard.png" width="720" height="516" loading="lazy" decoding="async" alt="La procedura analogica associa al canale 1 la velocità del vento con uscita da 4 a 20 milliampere e lascia disabilitato il canale 2.">
+          <figcaption>Per ogni canale attivo, scegli prima il preset di segnale, poi la misura.</figcaption>
+        </figure>
+      </section>
+
+      <section id="dump" aria-labelledby="dump-title">
+        <h2 id="dump-title">Scegli le misure dell’uscita spontanea</h2>
+        <ol>
+          <li>Collega un ToTEM o scegli un <strong>Modello di destinazione</strong> se lavori da file. Apri <strong>Configurazioni rapide → Misure spontanee</strong>. La procedura digitale mostra lo stesso passaggio quando scegli un canale spontaneo.</li>
+          <li>Aggiungi le misure supportate dal modello e dallo schema attivo. Usa le frecce su e giù per cambiare l’ordine e il cestino per rimuovere una misura. Seleziona <strong>Usa lo stesso intervallo per tutte le misure</strong> per impostare un intervallo in secondi per tutta la selezione, comprese le misure che hai mantenuto. Puoi usare multipli di 0,25 secondi. Zero disattiva l’emissione delle misure selezionate.</li>
+          <li>Seleziona <strong>Anteprima</strong> per confrontare gli elenchi e verificare l’intervallo comune prima di applicarlo.</li>
+          <li>Seleziona <strong>Applica alla bozza</strong> per sostituire l’intero elenco e conservare le altre impostazioni. Usa <strong>Annulla procedura guidata misure</strong> per ripristinare l’elenco precedente prima di altre modifiche agli slot.</li>
+        </ol>
+        <figure>
+          <img src="images/it-dump-wizard-interval.png" width="720" height="662" loading="lazy" decoding="async" alt="La procedura mostra un intervallo comune di mezzo secondo per le misure selezionate.">
+          <figcaption>Imposta una sola volta l’intervallo per tutte le misure selezionate.</figcaption>
+        </figure>
+        <figure>
+          <img src="images/it-dump-wizard.png" width="720" height="508" loading="lazy" decoding="async" alt="La procedura confronta l’elenco corrente delle misure con l’ordine proposto prima di applicarlo alla bozza.">
+          <figcaption>Verifica l’ordine e il modello di destinazione prima di applicare il nuovo elenco. L’immagine usa dati dimostrativi.</figcaption>
+        </figure>
+        <p>Ogni nuova misura usa le cifre decimali predefinite dell’anagrafica delle misure. Con l’opzione dell’intervallo comune disattivata, le misure mantenute conservano i propri intervalli e le nuove partono da un secondo. Nella tabella puoi regolare l’intervallo di ogni misura in secondi, con gli stessi passi di 0,25 s del wizard, e impostare i singoli decimali.</p>
+        <figure>
+          <img src="images/it-dump-slots.png" width="734" height="369" loading="lazy" decoding="async" alt="La tabella degli slot mostra due misure con un intervallo di mezzo secondo.">
+          <figcaption>Regola le singole misure nella tabella dopo aver applicato il wizard.</figcaption>
+        </figure>
+        <p>Abilita l’uscita spontanea sul connettore che usi, poi premi <strong>Scrivi</strong> e <strong>Ricarica dump</strong>.</p>
+      </section>
+
+      <section id="files" aria-labelledby="files-title">
+        <h2 id="files-title">Riutilizza e conserva le configurazioni</h2>
+        <p>Usa <strong>Scarica</strong> nell’editor di configurazione per salvare la bozza corrente come JSON. <strong>Scarica con provenienza</strong> include anche informazioni sull’origine e sullo schema. Puoi scambiare entrambi i formati tra app web e portatile. Usa <strong>Apri esempio</strong> in <strong>Documento corrente</strong> per provare l’editor a ToTEM scollegato.</p>
+        <p>Per applicare un modello di configurazione JSON, collega il ToTEM di destinazione e attendi la lettura della configurazione. Premi <strong>Apri</strong> e scegli il file. La bozza combina i valori del file con quelli letti dal ToTEM e conserva i valori omessi. Rivedi il risultato e premi <strong>Scrivi</strong>. Se il file contiene impostazioni incompatibili, l’editor mostra il motivo del blocco.</p>
+        <p>Apri <strong>Registro</strong> dalla barra in alto per cercare gli strumenti per numero di serie, consultare le revisioni salvate e verificare l’esito delle operazioni. Seleziona <strong>Confronta con il file corrente</strong> per vedere cosa è cambiato. Per modificare una revisione salvata, scollega il ToTEM e seleziona <strong>Apri come bozza</strong>. Consenti l’apertura della nuova scheda se il browser la blocca.</p>
+        <figure>
+          <img src="images/it-registry.png" width="1120" height="408" loading="lazy" decoding="async" alt="Il registro mostra il ToTEM selezionato, le revisioni della configurazione e le sessioni USB.">
+          <figcaption>Il registro raggruppa le configurazioni e le operazioni per strumento. L’immagine usa dati dimostrativi.</figcaption>
+        </figure>
+        <p>Il registro web resta nel profilo corrente del browser. L’app portatile conserva il registro sul computer. Usa <strong>Scarica backup del registro</strong> per conservarlo prima di cancellare i dati del sito o cambiare computer. Scollega il ToTEM prima di ripristinare un backup, che sostituisce il registro corrente.</p>
+      </section>
+
+      <section id="diagnostics" aria-labelledby="diagnostics-title">
+        <h2 id="diagnostics-title">Controlla le misure e risolvi i problemi USB</h2>
+        <p>Con il ToTEM collegato, apri <strong>Diagnostica</strong>. Seleziona <strong>Vento</strong> per velocità e direzione, <strong>Misure</strong> per consultare le letture del modello collegato o <strong>Diagnostiche</strong> per vedere misure interne come la tensione e la temperatura. Le viste si aggiornano mentre sono aperte. Le funzioni disponibili dipendono dal modello e dalla versione firmware.</p>
+        <figure>
+          <img src="images/it-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="La diagnostica del vento mostra velocità e direzione con una rosa dei venti.">
+          <figcaption>Apri <strong>Vento</strong> per seguire velocità e direzione mentre il ToTEM è collegato. Le letture mostrate sono esempi.</figcaption>
+        </figure>
+        <p>Se il collegamento o la lettura falliscono, verifica il cavo USB, chiudi le altre applicazioni o schede che usano la porta seriale e ricollegati. Se la connessione si interrompe durante la scrittura, ricollega e leggi lo strumento prima di inviare di nuovo. La vista <strong>Attività USB</strong> permette di consultare e scaricare gli eventi recenti per l’assistenza.</p>
+      </section>
+
+      <section id="settings" aria-labelledby="settings-title">
+        <h2 id="settings-title">Lavora offline e cambia le impostazioni</h2>
+        <p>Se usi l’app web, aprila prima online e aspetta la conferma <strong>Disponibile offline</strong> prima di disconnetterti da Internet. Puoi installarla dal browser quando questa opzione è disponibile. Conserva i dati del sito nel browser per mantenere l’accesso offline e il registro locale. L’app portatile funziona in locale.</p>
+        <p>Apri <strong>Impostazioni</strong> per scegliere la lingua o il tema. Quando sei online, usa <strong>Controlla aggiornamenti</strong> nell’app web o <strong>Verifica aggiornamenti</strong> nel menu <strong>Info</strong> dell’app portatile. In <strong>Info</strong> trovi anche la versione dell’app e i link all’assistenza LSI LASTEM.</p>
+        <figure>
+          <img src="images/it-settings.png" width="420" height="312" loading="lazy" decoding="async" alt="La finestra Impostazioni mostra le opzioni per la lingua e il tema dell’app.">
+          <figcaption>Le modifiche alla lingua e al tema si applicano appena selezioni un’opzione.</figcaption>
+        </figure>
+      </section>
+    </main>
+    <footer class="shell footer">
+      <a href="#contents-title">Torna all’indice</a>
+      <a href="https://lsi-lastem.com/it/supporto-tecnico/">Assistenza tecnica LSI LASTEM</a>
+    </footer>
+  </body>
+</html>
