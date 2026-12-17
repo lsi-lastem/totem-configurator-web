@@ -47,7 +47,7 @@
       <section id="start" aria-labelledby="start-title">
         <h2 id="start-title">Abrir el configurador</h2>
         <p>Usa la aplicación web en un navegador de escritorio actualizado. Para conectar por USB, utiliza un navegador con Web Serial disponible, como Chrome o Edge. Si no aparece <strong>Conectar USB</strong>, puedes abrir y editar archivos JSON o usar la aplicación portátil para Windows para conectarte.</p>
-        <p>En Windows, descarga el ZIP portátil, extrae todo el contenido y ejecuta la aplicación desde la carpeta extraída. Al arrancar, comprueba que Microsoft Edge WebView2 esté instalado. Cuando detecta el adaptador USB, comprueba el controlador FTDI. Sigue las instrucciones de la aplicación si falta algún componente. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Descargas de ToTEM Configurator</a></p>
+        <p>En Windows, descarga el ZIP portátil, extrae todo el contenido y ejecuta la aplicación desde la carpeta extraída. Al arrancar, la aplicación comprueba que Microsoft Edge WebView2 esté instalado. Cuando detecta el adaptador USB del ToTEM, comprueba que el controlador del puerto serie USB esté disponible. Si Windows indica un problema, sigue las instrucciones de la aplicación. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Descargas de ToTEM Configurator</a></p>
         <figure>
           <img src="images/es-start.png" width="420" height="524" loading="lazy" decoding="async" alt="El panel de descargas muestra el ZIP portátil para Windows, sus requisitos y su suma SHA-256.">
           <figcaption>Abre <strong>Descargas</strong> en la barra superior para encontrar el paquete portátil para Windows. La versión que se muestra es un ejemplo.</figcaption>
@@ -65,10 +65,10 @@
           <img src="images/es-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="El panel de detalles del dispositivo muestra el modelo detectado, el número de serie y la versión de firmware.">
           <figcaption>Usa el botón de información junto a los controles de conexión para comprobar qué ToTEM está conectado. El dispositivo que se muestra es un ejemplo.</figcaption>
         </figure>
-        <p>En la aplicación Android, conecta el ToTEM directamente a un teléfono compatible con USB Host. Usa un cable de datos o un adaptador USB-C OTG. Pulsa <strong>Conectar USB</strong>, elige el puerto FTDI y permite el acceso cuando Android lo solicite. Comprueba el número de serie del ToTEM después de la lectura.</p>
+        <p>En la aplicación Android, conecta el ToTEM directamente a un teléfono compatible con USB Host. Usa un cable de datos o un adaptador USB-C OTG. Pulsa <strong>Conectar USB</strong>, elige el puerto USB del ToTEM y permite el acceso cuando Android lo solicite. Comprueba el número de serie del ToTEM después de la lectura.</p>
         <figure>
-          <img src="images/es-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="El selector de puertos de Android muestra un adaptador serie USB FTDI.">
-          <figcaption>Elige el puerto FTDI conectado al ToTEM. El puerto que se muestra es un ejemplo.</figcaption>
+          <img src="images/es-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="El selector de puertos de Android muestra el puerto USB 7 seleccionado.">
+          <figcaption>Elige el puerto USB del ToTEM. El número de puerto que se muestra es un ejemplo.</figcaption>
         </figure>
       </section>
 
@@ -79,6 +79,11 @@
         <figure>
           <img src="images/es-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="El editor muestra el modelo de destino y la ayuda del campo Nombre de la estación.">
           <figcaption>Usa el filtro de modelo y los controles de los campos para encontrar los ajustes que necesitas. La imagen contiene datos de demostración.</figcaption>
+        </figure>
+        <p>En <strong>Viento</strong>, ajusta ambas ventanas de ráfagas en segundos, en pasos de 0,25 s. <strong>Ventana de promedio de ráfagas</strong> ajusta la duración del promedio de las muestras de viento. <strong>Ventana de ráfaga máxima</strong> ajusta el periodo en el que el ToTEM busca el valor más alto del promedio móvil.</p>
+        <figure>
+          <img src="images/es-wind.png" width="778" height="355" loading="lazy" decoding="async" alt="La sección Viento muestra una ventana de promedio de ráfagas de 3 s y una ventana de ráfaga máxima de 600 s.">
+          <figcaption>El ejemplo usa 3 segundos para el promedio móvil y 600 segundos para el máximo.</figcaption>
         </figure>
         <ol>
           <li>Selecciona <strong>Escribir</strong> cuando el borrador esté listo. Comprueba el modelo y el número de serie en el diálogo de confirmación antes de enviarlo.</li>

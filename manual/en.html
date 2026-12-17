@@ -47,9 +47,9 @@
       <section id="start" aria-labelledby="start-title">
         <h2 id="start-title">Open the configurator</h2>
         <p>Use the web app in a current desktop browser. For USB access, use a browser with Web Serial available, such as Chrome or Edge. If <strong>Connect USB</strong> is missing, you can still open and edit JSON files or use the Windows portable app to connect.</p>
-        <p>On Windows, download the portable ZIP, extract the whole archive and run the executable from the extracted folder. The app checks for Microsoft Edge WebView2 at startup and for the FTDI driver when it detects the USB adapter. Follow the instructions shown if a component is missing. <a href="https://totem-configurator.lsi-lastem.com/#downloads">ToTEM Configurator downloads</a></p>
+        <p>On Windows, download the portable ZIP, extract the whole archive and run the executable from the extracted folder. The app checks for Microsoft Edge WebView2 at startup. When it detects the ToTEM USB adapter, it checks that the USB serial driver is available. If Windows reports a problem, follow the instructions in the app. <a href="https://totem-configurator.lsi-lastem.com/#downloads">ToTEM Configurator downloads</a></p>
         <figure>
-          <img src="images/en-start.png" width="420" height="500" loading="lazy" decoding="async" alt="The Downloads dialog lists the portable Windows ZIP, its requirements and SHA-256 checksum.">
+          <img src="images/en-start.png" width="420" height="476" loading="lazy" decoding="async" alt="The Downloads dialog lists the portable Windows ZIP, its requirements and SHA-256 checksum.">
           <figcaption>Open <strong>Downloads</strong> in the top navigation to find the Windows portable package. The release shown is an example.</figcaption>
         </figure>
       </section>
@@ -65,10 +65,10 @@
           <img src="images/en-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="The Device details dialog shows the detected model, serial number and firmware version.">
           <figcaption>Use the information button next to the connection controls to check the identity of the connected ToTEM. The device shown is an example.</figcaption>
         </figure>
-        <p>In the Android app, connect the ToTEM directly to a phone that supports USB Host. Use a data cable or a USB-C OTG adapter. Select <strong>Connect USB</strong>, choose the FTDI port and grant access when Android asks. Check the ToTEM’s serial number after the app reads its configuration.</p>
+        <p>In the Android app, connect the ToTEM directly to a phone that supports USB Host. Use a data cable or a USB-C OTG adapter. Select <strong>Connect USB</strong>, choose the USB port for the ToTEM and grant access when Android asks. Check the ToTEM’s serial number after the app reads its configuration.</p>
         <figure>
-          <img src="images/en-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="The Android port picker lists an FTDI USB serial adapter.">
-          <figcaption>Select the FTDI port connected to the ToTEM. The port shown is an example.</figcaption>
+          <img src="images/en-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="The Android port picker shows USB 7 selected.">
+          <figcaption>Select the USB port for the ToTEM. The port number shown is an example.</figcaption>
         </figure>
       </section>
 
@@ -79,6 +79,11 @@
         <figure>
           <img src="images/en-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="The configuration editor shows the target model and the help for the station name field.">
           <figcaption>Use the model filter and field controls to find the settings you need. This screenshot uses demonstration data.</figcaption>
+        </figure>
+        <p>In <strong>Wind</strong>, set both gust windows in seconds, in steps of 0.25 s. <strong>Gust averaging window</strong> sets how long ToTEM averages wind samples. <strong>Gust maximum window</strong> sets the period over which ToTEM selects the highest moving average.</p>
+        <figure>
+          <img src="images/en-wind.png" width="778" height="355" loading="lazy" decoding="async" alt="The Wind section shows a 3 s gust averaging window and a 600 s gust maximum window.">
+          <figcaption>The example uses 3 seconds for the moving average and 600 seconds for the maximum.</figcaption>
         </figure>
         <ol>
           <li>Select <strong>Write</strong> when the draft is ready. Check the model and serial number in the confirmation before sending.</li>

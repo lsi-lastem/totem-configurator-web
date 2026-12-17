@@ -47,7 +47,7 @@
       <section id="start" aria-labelledby="start-title">
         <h2 id="start-title">Apri il configuratore</h2>
         <p>Usa l’app web in un browser desktop aggiornato. Per accedere via USB, scegli un browser in cui è disponibile Web Serial, come Chrome o Edge. Se manca il pulsante <strong>Collega USB</strong>, puoi comunque aprire e modificare file JSON oppure collegarti con l’app portatile per Windows.</p>
-        <p>Su Windows, scarica lo ZIP della versione portatile, estrai l’intero archivio e avvia l’eseguibile dalla cartella estratta. L’app controlla Microsoft Edge WebView2 all’avvio e il driver FTDI quando rileva l’adattatore USB. Se manca un componente, segui le indicazioni mostrate. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Scarica ToTEM Configurator</a></p>
+        <p>Su Windows, scarica lo ZIP della versione portatile, estrai l’intero archivio e avvia l’eseguibile dalla cartella estratta. L’app controlla Microsoft Edge WebView2 all’avvio. Quando rileva l’adattatore USB del ToTEM, verifica che sia disponibile il driver per la porta seriale USB. Se Windows segnala un problema, segui le indicazioni nell’app. <a href="https://totem-configurator.lsi-lastem.com/#downloads">Scarica ToTEM Configurator</a></p>
         <figure>
           <img src="images/it-start.png" width="420" height="500" loading="lazy" decoding="async" alt="La finestra Download mostra lo ZIP portatile per Windows, i requisiti e il checksum SHA-256.">
           <figcaption>Apri <strong>Scarica</strong> nella barra in alto per trovare il pacchetto portatile per Windows. La release mostrata è un esempio.</figcaption>
@@ -65,10 +65,10 @@
           <img src="images/it-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="I dettagli dello strumento mostrano il modello, il numero di serie e la versione firmware rilevati.">
           <figcaption>Usa il pulsante delle informazioni accanto ai comandi di connessione per controllare quale ToTEM è collegato. Lo strumento mostrato è un esempio.</figcaption>
         </figure>
-        <p>Nell’app Android, collega il ToTEM direttamente a un telefono con supporto USB Host. Usa un cavo dati o un adattatore USB-C OTG. Premi <strong>Collega USB</strong>, scegli la porta FTDI e consenti l’accesso quando Android lo chiede. Dopo la lettura, controlla il numero di serie del ToTEM.</p>
+        <p>Nell’app Android, collega il ToTEM direttamente a un telefono con supporto USB Host. Usa un cavo dati o un adattatore USB-C OTG. Premi <strong>Collega USB</strong>, scegli la porta USB del ToTEM e consenti l’accesso quando Android lo chiede. Dopo la lettura, controlla il numero di serie del ToTEM.</p>
         <figure>
-          <img src="images/it-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="Il selettore delle porte su Android mostra un adattatore seriale USB FTDI.">
-          <figcaption>Scegli la porta FTDI collegata al ToTEM. La porta mostrata è un esempio.</figcaption>
+          <img src="images/it-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="Il selettore delle porte su Android mostra la porta USB 7 selezionata.">
+          <figcaption>Scegli la porta USB del ToTEM. Il numero di porta mostrato è un esempio.</figcaption>
         </figure>
       </section>
 
@@ -79,6 +79,11 @@
         <figure>
           <img src="images/it-editor.png" width="1280" height="1240" loading="lazy" decoding="async" alt="L’editor di configurazione mostra il modello di destinazione e l’aiuto per il campo nome della stazione.">
           <figcaption>Con il filtro per modello e i controlli dell’editor trovi le impostazioni da modificare. L’immagine usa dati dimostrativi.</figcaption>
+        </figure>
+        <p>In <strong>Vento</strong>, imposta entrambe le finestre delle raffiche in secondi, a passi di 0,25 s. <strong>Finestra media delle raffiche</strong> imposta la durata della media dei campioni di vento. <strong>Finestra massimo delle raffiche</strong> imposta il periodo in cui ToTEM cerca il valore più alto della media mobile.</p>
+        <figure>
+          <img src="images/it-wind.png" width="778" height="355" loading="lazy" decoding="async" alt="La sezione Vento mostra una finestra media delle raffiche di 3 s e una finestra massimo delle raffiche di 600 s.">
+          <figcaption>L’esempio usa 3 secondi per la media mobile e 600 secondi per il massimo.</figcaption>
         </figure>
         <ol>
           <li>Quando la bozza è pronta, premi <strong>Scrivi</strong>. Verifica il modello e il numero di serie nella conferma prima di inviare la configurazione.</li>
