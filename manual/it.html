@@ -65,7 +65,8 @@
           <img src="images/it-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="I dettagli dello strumento mostrano il modello, il numero di serie e la versione firmware rilevati.">
           <figcaption>Usa il pulsante delle informazioni accanto ai comandi di connessione per controllare quale ToTEM è collegato. Lo strumento mostrato è un esempio.</figcaption>
         </figure>
-        <p>Nell’app Android, collega il ToTEM direttamente a un telefono con supporto USB Host. Usa un cavo dati o un adattatore USB-C OTG. Premi <strong>Collega USB</strong>, scegli la porta USB del ToTEM e consenti l’accesso quando Android lo chiede. Dopo la lettura, controlla il numero di serie del ToTEM.</p>
+        <p>Collega il ToTEM direttamente a un telefono Android con supporto USB Host. Usa un cavo dati o un adattatore USB-C OTG. Se Android ti chiede quale app aprire, scegli <strong>ToTEM Configurator</strong>. Android può ricordare la tua scelta. Puoi anche aprire l’app manualmente.</p>
+        <p>In ToTEM Configurator, premi <strong>Collega USB</strong>, scegli la porta USB del ToTEM e consenti l’accesso se Android lo chiede. Dopo la lettura, controlla il numero di serie del ToTEM.</p>
         <figure>
           <img src="images/it-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="Il selettore delle porte su Android mostra la porta USB 7 selezionata.">
           <figcaption>Scegli la porta USB del ToTEM. Il numero di porta mostrato è un esempio.</figcaption>
@@ -168,11 +169,12 @@
 
       <section id="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Controlla le misure e risolvi i problemi USB</h2>
-        <p>Con il ToTEM collegato, apri <strong>Diagnostica</strong>. Seleziona <strong>Vento</strong> per velocità e direzione, <strong>Misure</strong> per consultare le letture del modello collegato o <strong>Diagnostiche</strong> per vedere misure interne come la tensione e la temperatura. Le viste si aggiornano mentre sono aperte. Le funzioni disponibili dipendono dal modello e dalla versione firmware.</p>
+        <p>Dopo aver <a href="#connect">collegato il ToTEM via USB</a>, apri <strong>Diagnostica</strong>. Il menu è disponibile anche nell’app Android. Seleziona <strong>Vento</strong> per velocità e direzione, <strong>Misure</strong> per consultare le letture del modello collegato o <strong>Diagnostiche</strong> per vedere misure interne come la tensione e la temperatura. Le viste si aggiornano mentre sono aperte. Le funzioni disponibili dipendono dal modello e dalla versione firmware.</p>
         <figure>
           <img src="images/it-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="La diagnostica del vento mostra velocità e direzione con una rosa dei venti.">
-          <figcaption>Apri <strong>Vento</strong> per seguire velocità e direzione mentre il ToTEM è collegato. Le letture mostrate sono esempi.</figcaption>
+          <figcaption>Letture dimostrative del vento nella vista diagnostica compatta.</figcaption>
         </figure>
+        <p>Quando disponibile, seleziona <strong>Shell</strong> da <strong>Diagnostica</strong> per inviare comandi al ToTEM collegato. La sessione di configurazione si sospende finché la shell è aperta. Alla chiusura, l’app ripristina la connessione se lo stesso ToTEM è ancora disponibile. Se hai attivato la <strong>Modalità manuale</strong>, premi di nuovo <strong>Collega USB</strong> dopo aver chiuso la shell. Usa <strong>Leggi</strong> prima di scrivere una configurazione.</p>
         <p>Se il collegamento o la lettura falliscono, verifica il cavo USB, chiudi le altre applicazioni o schede che usano la porta seriale e ricollegati. Se la connessione si interrompe durante la scrittura, ricollega e leggi lo strumento prima di inviare di nuovo. La vista <strong>Attività USB</strong> permette di consultare e scaricare gli eventi recenti per l’assistenza.</p>
       </section>
 

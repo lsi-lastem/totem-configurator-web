@@ -65,7 +65,8 @@
           <img src="images/es-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="El panel de detalles del dispositivo muestra el modelo detectado, el número de serie y la versión de firmware.">
           <figcaption>Usa el botón de información junto a los controles de conexión para comprobar qué ToTEM está conectado. El dispositivo que se muestra es un ejemplo.</figcaption>
         </figure>
-        <p>En la aplicación Android, conecta el ToTEM directamente a un teléfono compatible con USB Host. Usa un cable de datos o un adaptador USB-C OTG. Pulsa <strong>Conectar USB</strong>, elige el puerto USB del ToTEM y permite el acceso cuando Android lo solicite. Comprueba el número de serie del ToTEM después de la lectura.</p>
+        <p>Conecta el ToTEM directamente a un teléfono Android compatible con USB Host. Usa un cable de datos o un adaptador USB-C OTG. Si Android te pregunta qué aplicación quieres abrir, elige <strong>ToTEM Configurator</strong>. Android puede recordar tu elección. También puedes abrir la aplicación manualmente.</p>
+        <p>En ToTEM Configurator, pulsa <strong>Conectar USB</strong>, elige el puerto USB del ToTEM y permite el acceso si Android lo solicita. Comprueba el número de serie del ToTEM después de la lectura.</p>
         <figure>
           <img src="images/es-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="El selector de puertos de Android muestra el puerto USB 7 seleccionado.">
           <figcaption>Elige el puerto USB del ToTEM. El número de puerto que se muestra es un ejemplo.</figcaption>
@@ -168,11 +169,12 @@
 
       <section id="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Comprobar las mediciones y resolver problemas de USB</h2>
-        <p>Con el ToTEM conectado, abre <strong>Diagnóstico</strong>. Selecciona <strong>Viento</strong> para ver su velocidad y dirección, <strong>En directo</strong> para las mediciones del modelo conectado o <strong>Mediciones internas</strong> para las lecturas de diagnóstico, como tensión y temperatura. Las vistas se actualizan mientras están abiertas. Su disponibilidad depende del modelo y de la versión de firmware.</p>
+        <p>Después de <a href="#connect">conectar el ToTEM por USB</a>, abre <strong>Diagnóstico</strong>. Este menú también está disponible en la aplicación Android. Selecciona <strong>Viento</strong> para ver su velocidad y dirección, <strong>En directo</strong> para las mediciones del modelo conectado o <strong>Mediciones internas</strong> para consultar valores como la tensión y la temperatura. Las vistas se actualizan mientras están abiertas. Su disponibilidad depende del modelo y de la versión de firmware.</p>
         <figure>
           <img src="images/es-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="El diagnóstico del viento muestra la velocidad y la dirección en una brújula.">
-          <figcaption>Abre <strong>Viento</strong> para seguir la velocidad y la dirección mientras el ToTEM esté conectado. Las lecturas que se muestran son ejemplos.</figcaption>
+          <figcaption>Lecturas de ejemplo del viento en la vista de diagnóstico compacta.</figcaption>
         </figure>
+        <p>Cuando esté disponible, selecciona <strong>Consola</strong> en <strong>Diagnóstico</strong> para enviar comandos al ToTEM conectado. La sesión de configuración se pausa mientras la consola está abierta. Al cerrarla, la aplicación se vuelve a conectar si el mismo ToTEM sigue disponible. Si activaste el <strong>Modo manual</strong>, pulsa de nuevo <strong>Conectar USB</strong> después de cerrar la consola. Usa <strong>Leer</strong> antes de escribir una configuración.</p>
         <p>Si falla la conexión o la lectura, comprueba el cable USB, cierra las aplicaciones o pestañas que usan el puerto serie y vuelve a conectarte. Si la conexión se interrumpe al escribir, reconecta y lee el dispositivo antes de volver a enviar la configuración. En <strong>Actividad USB</strong> puedes consultar y descargar los eventos recientes para obtener ayuda.</p>
       </section>
 

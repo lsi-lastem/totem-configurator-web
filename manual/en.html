@@ -65,7 +65,8 @@
           <img src="images/en-connection.png" width="1280" height="720" loading="lazy" decoding="async" alt="The Device details dialog shows the detected model, serial number and firmware version.">
           <figcaption>Use the information button next to the connection controls to check the identity of the connected ToTEM. The device shown is an example.</figcaption>
         </figure>
-        <p>In the Android app, connect the ToTEM directly to a phone that supports USB Host. Use a data cable or a USB-C OTG adapter. Select <strong>Connect USB</strong>, choose the USB port for the ToTEM and grant access when Android asks. Check the ToTEM’s serial number after the app reads its configuration.</p>
+        <p>Connect the ToTEM directly to an Android phone that supports USB Host. Use a data cable or a USB-C OTG adapter. If Android asks which app to open, choose <strong>ToTEM Configurator</strong>. Android may remember your choice. You can also open the app manually.</p>
+        <p>In ToTEM Configurator, select <strong>Connect USB</strong>, choose the USB port for the ToTEM and grant access if Android asks. Check the ToTEM’s serial number after the app reads its configuration.</p>
         <figure>
           <img src="images/en-android-usb.png" width="352" height="284" loading="lazy" decoding="async" alt="The Android port picker shows USB 7 selected.">
           <figcaption>Select the USB port for the ToTEM. The port number shown is an example.</figcaption>
@@ -168,11 +169,12 @@
 
       <section id="diagnostics" aria-labelledby="diagnostics-title">
         <h2 id="diagnostics-title">Check measurements and troubleshoot USB</h2>
-        <p>With the ToTEM connected, open <strong>Diagnostics</strong>. Select <strong>Wind</strong> for wind speed and direction, <strong>Live</strong> for readings from the connected model, or <strong>Diagnostic</strong> for internal readings such as voltage and temperature. The views update while open. Availability depends on the connected model and its firmware version.</p>
+        <p>After <a href="#connect">connecting the ToTEM by USB</a>, open <strong>Diagnostics</strong>. This menu is also available in the Android app. Select <strong>Wind</strong> for wind speed and direction, <strong>Live</strong> for readings from the connected model, or <strong>Diagnostic</strong> for internal readings such as voltage and temperature. The views update while open. Availability depends on the connected model and its firmware version.</p>
         <figure>
           <img src="images/en-diagnostics.png" width="420" height="558" loading="lazy" decoding="async" alt="Wind diagnostics shows wind speed and direction with a compass.">
-          <figcaption>Open <strong>Wind</strong> to track speed and direction while the ToTEM is connected. The readings shown are examples.</figcaption>
+          <figcaption>Example wind readings in the compact diagnostics view.</figcaption>
         </figure>
+        <p>When available, select <strong>Shell</strong> from <strong>Diagnostics</strong> to send commands to the connected ToTEM. The configuration session pauses while the shell is open. When you close the shell, the app reconnects if the same ToTEM is still available. If you enabled <strong>Manual mode</strong>, select <strong>Connect USB</strong> again after closing the shell. Use <strong>Read</strong> before writing a configuration.</p>
         <p>If connecting or reading fails, check the USB cable, close other applications or tabs using the serial port, and reconnect. If the connection drops during a write, reconnect and read the device before sending again. The <strong>USB activity</strong> view lets you inspect and download recent USB events for support.</p>
       </section>
 

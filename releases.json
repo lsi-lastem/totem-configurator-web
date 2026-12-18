@@ -1,14 +1,14 @@
 {
   "formatVersion": 1,
-  "webVersion": "0.56.2",
+  "webVersion": "0.58.1",
   "downloads": [
     {
-      "version": "0.56.2",
+      "version": "0.58.1",
       "target": "windows-x64",
       "format": "portable-zip",
-      "filename": "totem-configurator-0.56.2-windows-x64-portable.zip",
-      "bytes": 7264401,
-      "sha256": "6bb90eca8f4fb694ea4f17bfbebb2e098acdb72adfa5087aa18bcbcb0ee02e97"
+      "filename": "totem-configurator-0.58.1-windows-x64-portable.zip",
+      "bytes": 7299504,
+      "sha256": "46ed3142c4445e50d944bbc6f4c7f40810f88f4eabe080b40cf7ba2c7ea89378"
     }
   ]
 }
